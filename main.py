@@ -1,17 +1,20 @@
 from core import *
 
-b = Xeger.Letter('b').to_xeger()
+# Создание регулярного выражения (a*a+b)*
 a = Xeger.Letter('a').to_xeger()
-eps = Xeger.eps()
+b = Xeger.Letter('b').to_xeger()
+expr = star(a * a + b)
 
-s = star(a + b)
+# Создание автомата
+alphabet = {Xeger.Letter('a'), Xeger.Letter('b')}
+machine = Machine.from_xeger(expr, alphabet)
 
-r = s * a * s * a * s + s * b * s * b * s * b * s
-
-machine = Machine.from_xeger(r, alphabet={Xeger.Letter('b'), Xeger.Letter('a')})
-
+# Удаление ε-переходов и детерминизация
 machine.remove_epsilons()
 machine.determinize()
+
+# Минимизация
 machine.minimize()
 
+# Вывод автомата на консоль
 print(machine)
